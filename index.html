@@ -4,325 +4,903 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday ❤️</title>
+<title>Happy Birthday Chellam ❤️</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:"Segoe UI",sans-serif;
-background:radial-gradient(circle at top,#4d102f 0%,#190713 45%,#050105 100%);
-color:white;min-height:100vh;overflow-x:hidden
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-#lockScreen{
-min-height:100vh;min-height:100svh;display:flex;
-justify-content:center;align-items:center;padding:25px;
-position:relative;overflow:hidden
+
+html {
+    scroll-behavior: smooth;
 }
-.bg-heart{position:absolute;font-size:20px;opacity:.35;animation:floatHeart 7s linear infinite}
-.h1{left:8%;bottom:-30px}.h2{left:25%;bottom:-30px;animation-delay:2s}
-.h3{left:50%;bottom:-30px;animation-delay:4s}
-.h4{left:75%;bottom:-30px;animation-delay:1s}
-.h5{left:90%;bottom:-30px;animation-delay:3s}
-@keyframes floatHeart{
-0%{transform:translateY(0) rotate(0);opacity:0}
-20%{opacity:.5}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #4d102f 0%, #190713 45%, #050105 100%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
-.lock-box{
-width:100%;max-width:390px;padding:38px 25px;text-align:center;
-background:rgba(255,255,255,.07);
-border:1px solid rgba(255,130,180,.35);border-radius:28px;
-backdrop-filter:blur(18px);box-shadow:0 0 45px rgba(255,50,130,.18);
-position:relative;z-index:5
+
+/* PASSWORD SCREEN */
+
+#lockScreen {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
 }
-.lock-icon{font-size:48px;margin-bottom:15px}
-.lock-box h1{
-font-family:Georgia,serif;font-size:clamp(30px,8vw,42px);
-margin-bottom:12px;background:linear-gradient(90deg,#fff,#ff9ac6,#ff4f91);
--webkit-background-clip:text;color:transparent
+
+.bg-heart {
+    position: absolute;
+    font-size: 22px;
+    opacity: .35;
+    animation: floatHeart 8s linear infinite;
 }
-.lock-box p{color:#ffd8e7;font-size:15px;line-height:1.6;margin-bottom:25px}
-#passwordInput{
-width:100%;padding:15px 18px;border-radius:50px;
-border:1px solid rgba(255,120,170,.45);outline:none;
-background:rgba(0,0,0,.35);color:white;font-size:16px;
-text-align:center;margin-bottom:15px
+
+.h1 { left: 8%; bottom: -30px; }
+.h2 { left: 25%; bottom: -30px; animation-delay: 2s; }
+.h3 { left: 50%; bottom: -30px; animation-delay: 4s; }
+.h4 { left: 75%; bottom: -30px; animation-delay: 1s; }
+.h5 { left: 90%; bottom: -30px; animation-delay: 3s; }
+
+@keyframes floatHeart {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: .5; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
-#passwordInput::placeholder{color:#cfa9b8}
-.unlock-btn{
-width:100%;padding:15px;border:0;border-radius:50px;
-background:linear-gradient(90deg,#ff4f91,#d92f6c);
-color:white;font-size:16px;font-weight:600;cursor:pointer
+
+.lock-box {
+    width: 100%;
+    max-width: 390px;
+    padding: 38px 25px;
+    text-align: center;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,130,180,.35);
+    border-radius: 28px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 45px rgba(255,50,130,.18);
+    position: relative;
+    z-index: 5;
 }
-#errorMessage{min-height:22px;margin-top:15px;margin-bottom:0!important;color:#ff9fc0;font-size:14px}
-#birthdayPage{display:none}
-.hero{
-min-height:100vh;min-height:100svh;display:flex;
-justify-content:center;align-items:center;text-align:center;padding:30px 22px
+
+.lock-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
 }
-.hero-content{width:100%;max-width:700px}
-.small-text{color:#ff9fc7;font-size:14px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
-.hero h1{
-font-family:Georgia,serif;font-size:clamp(42px,11vw,85px);
-line-height:1.05;margin-bottom:25px;
-background:linear-gradient(90deg,#fff,#ff9ac6,#ff4f91);
--webkit-background-clip:text;color:transparent;
-text-shadow:0 0 25px rgba(255,80,150,.3)
+
+.lock-box h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 8vw, 40px);
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #fff, #ff9ac6, #ff4f91);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
-.subtitle{color:#ffe0ec;font-size:17px;line-height:1.8}
-.heart-line{margin-top:25px;font-size:25px;letter-spacing:8px}
-.message-section{padding:80px 20px}
-.message-container{width:100%;max-width:650px;margin:auto}
-.section-title{
-text-align:center;font-family:Georgia,serif;color:#ff9fc7;
-font-size:clamp(30px,8vw,45px);margin-bottom:35px
+
+.lock-box p {
+    color: #ffd8e7;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
 }
-.letter{
-background:rgba(255,255,255,.06);
-border:1px solid rgba(255,120,170,.3);border-radius:25px;
-padding:30px 24px;box-shadow:0 0 35px rgba(255,50,130,.08);
-backdrop-filter:blur(12px)
+
+#passwordInput {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,120,170,.45);
+    outline: none;
+    background: rgba(0,0,0,.35);
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 15px;
 }
-.letter p{color:#ffe4ee;font-size:16px;line-height:2;margin-bottom:20px}
-.letter p:last-of-type{margin-bottom:0}
-.signature{text-align:right;margin-top:30px;color:#ff9fc7;font-family:cursive;font-size:24px}
-.memories-section{
-padding:65px 0 0;position:relative;overflow:clip;
-background:radial-gradient(circle at 50% 20%,rgba(110,24,66,.55),transparent 48%),
-linear-gradient(180deg,#190713 0%,#0b0309 100%)
+
+#passwordInput::placeholder {
+    color: #cfa9b8;
 }
-.memories-heading{text-align:center;padding:0 20px 25px;position:relative;z-index:2}
-.memories-heading h2{color:#ff9fc7;font-family:Georgia,serif;font-size:clamp(30px,8vw,45px);margin-bottom:12px}
-.memories-heading p{color:#ffd8e7;font-size:13px;letter-spacing:2px}
-.photo-stage{
-height:100vh;height:100svh;position:sticky;top:0;
-display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate
+
+.unlock-btn {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #ff4f91, #d92f6c);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
 }
-.fairy-wire{
-position:absolute;top:4%;left:0;width:100%;height:155px;
-overflow:visible;z-index:1;pointer-events:none
+
+.unlock-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255,80,145,.4);
 }
-.fairy-wire path{fill:none;stroke:#9c806b;stroke-width:2.2;stroke-linecap:round}
-.fairy-wire .wire-glint{stroke:rgba(255,218,173,.55);stroke-width:.8}
-.fairy-bulb{
-position:absolute;top:var(--bulb-y);left:var(--bulb-x);
-width:9px;height:12px;border-radius:50% 50% 45% 45%;
-background:#fff1b8;
-box-shadow:0 0 7px 3px rgba(255,221,143,.85),0 0 18px 7px rgba(255,174,91,.34);
-animation:fairyGlow 1.8s ease-in-out infinite alternate;
-animation-delay:var(--delay,0s)
+
+#errorMessage {
+    min-height: 22px;
+    margin-top: 15px;
+    margin-bottom: 0 !important;
+    color: #ff9fc0;
+    font-size: 14px;
 }
-.fairy-bulb:before{
-content:"";position:absolute;width:4px;height:5px;left:2.5px;top:-4px;
-border-radius:2px 2px 0 0;background:#b99a78
+
+/* MAIN PAGE */
+
+#birthdayPage {
+    display: none;
 }
-@keyframes fairyGlow{from{opacity:.58;filter:brightness(.9)}to{opacity:1;filter:brightness(1.2)}}
-.hanging-photo{
-position:relative;z-index:2;width:min(76vw,330px);
-margin-top:115px;opacity:1;transform:translateY(0);
-transition:opacity .28s ease,transform .28s ease
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 22px;
 }
-.hanging-photo.is-changing{opacity:0;transform:translateY(12px)}
-.photo-drop{
-position:absolute;left:50%;top:-190px;width:2px;height:190px;
-transform:translateX(-50%);background:linear-gradient(to bottom,#a88b70,#d1b18e)
+
+.hero-content {
+    width: 100%;
+    max-width: 700px;
 }
-.photo-clip{
-position:absolute;left:50%;top:-202px;transform:translateX(-50%);
-z-index:4;color:#ff8eb8;font-size:24px;line-height:1;
-text-shadow:0 0 12px rgba(255,91,153,.55)
+
+.small-text {
+    color: #ff9fc7;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
 }
-.polaroid-frame{
-position:relative;width:100%;padding:11px 11px 22px;
-background:#fffaf4;border:1px solid rgba(255,255,255,.8);
-border-radius:3px;box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 22px rgba(255,94,157,.12);
-animation:photoSway 4.8s ease-in-out infinite alternate;
-transform-origin:50% -175px
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 11vw, 85px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #fff, #ff9ac6, #ff4f91);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 25px rgba(255,80,150,.3);
 }
-.polaroid-frame img{
-display:block;width:100%;height:min(48vh,370px);
-object-fit:cover;background:#2a1220
+
+.subtitle {
+    color: #ffe0ec;
+    font-size: 17px;
+    line-height: 1.8;
 }
-.photo-caption{
-min-height:39px;padding:12px 5px 0;color:#793c56;
-text-align:center;font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.35
+
+.heart-line {
+    margin-top: 25px;
+    font-size: 25px;
+    letter-spacing: 8px;
 }
-@keyframes photoSway{from{transform:rotate(-1.15deg)}to{transform:rotate(1.15deg)}}
-.photo-scroll-track{position:relative;z-index:0}
-.photo-scroll-step{height:85vh;height:85svh;pointer-events:none}
-footer{text-align:center;padding:45px 20px;color:#b992a2;font-size:13px}
-footer span{color:#ff5d9c}
-@media(max-width:480px){
-.lock-box{padding:32px 20px;border-radius:24px}
-.lock-icon{font-size:42px}.lock-box h1{font-size:32px}
-.hero{padding:25px 20px}
-.small-text{font-size:12px;letter-spacing:2px}
-.hero h1{font-size:46px}.subtitle{font-size:15px;line-height:1.7}
-.message-section{padding:65px 18px}
-.letter{padding:25px 20px}
-.letter p{font-size:15px;line-height:1.9}
-.memories-section{padding-top:55px}
-.memories-heading p{font-size:11px;letter-spacing:1.5px}
-.fairy-wire{top:7%;height:125px}
-.fairy-bulb{width:7px;height:10px}
-.hanging-photo{width:min(78vw,310px);margin-top:95px}
-.photo-drop{top:-158px;height:158px}
-.photo-clip{top:-170px}
-.polaroid-frame img{height:43vh}
-.photo-caption{font-size:16px}
-.photo-scroll-step{height:78vh;height:78svh}
+
+/* MAIN MESSAGE */
+
+.message-section {
+    padding: 80px 20px;
+}
+
+.message-container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-family: Georgia, serif;
+    color: #ff9fc7;
+    font-size: clamp(30px, 8vw, 45px);
+    margin-bottom: 35px;
+}
+
+.letter {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,120,170,.3);
+    border-radius: 25px;
+    padding: 30px 24px;
+    box-shadow: 0 0 35px rgba(255,50,130,.08);
+    backdrop-filter: blur(12px);
+}
+
+.letter p {
+    color: #ffe4ee;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.letter p:last-of-type {
+    margin-bottom: 0;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    color: #ff9fc7;
+    font-family: cursive;
+    font-size: 24px;
+}
+
+/* PHOTO SECTION */
+
+.memories-section {
+    padding: 65px 0 0;
+    position: relative;
+    overflow: clip;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(110,24,66,.55), transparent 48%),
+        linear-gradient(180deg, #190713 0%, #0b0309 100%);
+}
+
+.memories-heading {
+    text-align: center;
+    padding: 0 20px 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.memories-heading h2 {
+    color: #ff9fc7;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 8vw, 45px);
+    margin-bottom: 12px;
+}
+
+.memories-heading p {
+    color: #ffd8e7;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* STICKY PHOTO DISPLAY */
+
+.photo-stage {
+    height: 100vh;
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.fairy-wire {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    width: 100%;
+    height: 155px;
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.fairy-wire path {
+    fill: none;
+    stroke: #9c806b;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.fairy-wire .wire-glint {
+    stroke: rgba(255,218,173,.55);
+    stroke-width: .8;
+}
+
+.fairy-bulb {
+    position: absolute;
+    top: var(--bulb-y);
+    left: var(--bulb-x);
+    width: 9px;
+    height: 12px;
+    border-radius: 50% 50% 45% 45%;
+    background: #fff1b8;
+    box-shadow:
+        0 0 7px 3px rgba(255,221,143,.85),
+        0 0 18px 7px rgba(255,174,91,.34);
+    animation: fairyGlow 1.8s ease-in-out infinite alternate;
+    animation-delay: var(--delay, 0s);
+}
+
+.fairy-bulb:before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 5px;
+    left: 2.5px;
+    top: -4px;
+    border-radius: 2px 2px 0 0;
+    background: #b99a78;
+}
+
+@keyframes fairyGlow {
+    from { opacity: .58; filter: brightness(.9); }
+    to { opacity: 1; filter: brightness(1.2); }
+}
+
+.hanging-photo {
+    position: relative;
+    z-index: 2;
+    width: min(76vw, 330px);
+    margin-top: 115px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .28s ease, transform .28s ease;
+}
+
+.hanging-photo.is-changing {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.photo-drop {
+    position: absolute;
+    left: 50%;
+    top: -190px;
+    width: 2px;
+    height: 190px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #a88b70, #d1b18e);
+}
+
+.photo-clip {
+    position: absolute;
+    left: 50%;
+    top: -202px;
+    transform: translateX(-50%);
+    z-index: 4;
+    color: #ff8eb8;
+    font-size: 24px;
+    line-height: 1;
+    text-shadow: 0 0 12px rgba(255,91,153,.55);
+}
+
+.polaroid-frame {
+    position: relative;
+    width: 100%;
+    padding: 11px 11px 22px;
+    background: #fffaf4;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 3px;
+    box-shadow:
+        0 16px 38px rgba(0,0,0,.42),
+        0 0 22px rgba(255,94,157,.12);
+    animation: photoSway 4.8s ease-in-out infinite alternate;
+    transform-origin: 50% -175px;
+}
+
+.polaroid-frame img {
+    display: block;
+    width: 100%;
+    height: min(48vh, 370px);
+    object-fit: cover;
+    background: #2a1220;
+}
+
+.photo-caption {
+    min-height: 39px;
+    padding: 12px 5px 0;
+    color: #793c56;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+@keyframes photoSway {
+    from { transform: rotate(-1.15deg); }
+    to { transform: rotate(1.15deg); }
+}
+
+.photo-scroll-track {
+    position: relative;
+    z-index: 0;
+}
+
+.photo-scroll-step {
+    height: 85vh;
+    height: 85svh;
+    pointer-events: none;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    color: #b992a2;
+    font-size: 13px;
+}
+
+footer span {
+    color: #ff5d9c;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .lock-box {
+        padding: 32px 20px;
+        border-radius: 24px;
+    }
+
+    .lock-icon {
+        font-size: 42px;
+    }
+
+    .hero {
+        padding: 25px 20px;
+    }
+
+    .small-text {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .message-section {
+        padding: 65px 18px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+    }
+
+    .letter p {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .memories-section {
+        padding-top: 55px;
+    }
+
+    .memories-heading p {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .fairy-wire {
+        top: 7%;
+        height: 125px;
+    }
+
+    .fairy-bulb {
+        width: 7px;
+        height: 10px;
+    }
+
+    .hanging-photo {
+        width: min(78vw, 310px);
+        margin-top: 95px;
+    }
+
+    .photo-drop {
+        top: -158px;
+        height: 158px;
+    }
+
+    .photo-clip {
+        top: -170px;
+    }
+
+    .polaroid-frame img {
+        height: 43vh;
+    }
+
+    .photo-caption {
+        font-size: 16px;
+    }
+
+    .photo-scroll-step {
+        height: 78vh;
+        height: 78svh;
+    }
 }
 </style>
 </head>
+
 <body>
 
-<div id="lockScreen">
-<div class="bg-heart h1">❤️</div>
-<div class="bg-heart h2">💗</div>
-<div class="bg-heart h3">💕</div>
-<div class="bg-heart h4">💖</div>
-<div class="bg-heart h5">❤️</div>
+<!-- PASSWORD SCREEN -->
 
-<div class="lock-box">
-<div class="lock-icon">🔐</div>
-<h1>How should I call you? ❤️</h1>
-<p>Oru small surprise iruku...<br>Correct-ah answer pannina dhaan ulla pogalam 👀💕</p>
-<input type="password" id="passwordInput" placeholder="Type here..." autocomplete="off">
-<button class="unlock-btn" onclick="unlockPage()">Open My Surprise 💕</button>
-<p id="errorMessage"></p>
+<div id="lockScreen">
+
+    <div class="bg-heart h1">❤️</div>
+    <div class="bg-heart h2">💗</div>
+    <div class="bg-heart h3">💕</div>
+    <div class="bg-heart h4">💖</div>
+    <div class="bg-heart h5">❤️</div>
+
+    <div class="lock-box">
+
+        <div class="lock-icon">🔐</div>
+
+        <h1>How should I call you? ❤️</h1>
+
+        <p>
+            Oru chinna question dhaan...
+            answer correct-ah sonna,
+            unakaga oru cute surprise waiting! 🥹💗
+        </p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="Type here..."
+            autocomplete="off"
+        >
+
+        <button class="unlock-btn" onclick="unlockPage()">
+            Open My Surprise 💕
+        </button>
+
+        <p id="errorMessage"></p>
+
+    </div>
 </div>
-</div>
+
+
+<!-- BIRTHDAY PAGE -->
 
 <div id="birthdayPage">
 
-<section class="hero">
-<div class="hero-content">
-<div class="small-text">Oru chinna surprise for you ✨</div>
-<h1>Happy Birthday<br>Chella Kutty ❤️</h1>
-<p class="subtitle">Un special day vara inum konjam time iruku... aana sollanum nu aasai. 🥹❤️</p>
-<div class="heart-line">❤️ 🥹 ❤️</div>
-</div>
-</section>
+    <!-- INTRO -->
 
-<section class="message-section">
-<div class="message-container">
-<h2 class="section-title">Oru Chinna Message 💌</h2>
-<div class="letter">
-<p>Unku status podanum, Advance Happy Bday nu aasai tha. Aana nee enaku podala la, na num poda matan. 😌😂</p>
-<p>Anyway, happy for you! ❤️</p>
-<p>Ivlo matured-ah nee valanthuta la romba proud ah iruku ...ne valarala na valathirukan... na irunthalum, ilanalum, un life-la ithey maari iru seriyaa. 🫶🏻✨</p>
-<p>Nalla career develop pannu, puthusa skills kathuko... 💫❤️</p>
-<p>Innum nalla perusa Bday aniku oru surprise tharan. 🎁😌</p>
-<div class="signature">Tataaa! ❤️🫶🏻</div>
-</div>
-</div>
-</section>
+    <section class="hero">
 
-<section class="memories-section" id="memoriesSection">
-<div class="memories-heading">
-<h2>Some Little Memories ❤️</h2>
-<p>SCROLL SLOWLY · ONE MEMORY AT A TIME</p>
+        <div class="hero-content">
+
+            <div class="small-text">
+                A Little Surprise, Made With All My Love ✨
+            </div>
+
+            <h1>
+                Happy Birthday<br>
+                Chellam ❤️
+            </h1>
+
+            <p class="subtitle">
+                Intha chinna surprise unakaga mattum dhaan...
+                un birthday special-ah irukanum nu aasai. 🥹❤️
+            </p>
+
+            <div class="heart-line">
+                ❤️ 🥹 💗 ✨
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN MESSAGE -->
+
+    <section class="message-section">
+
+        <div class="message-container">
+
+            <h2 class="section-title">
+                Just For You, Chellam 💌
+            </h2>
+
+            <div class="letter">
+
+                <p>
+                    Happy Birthday Chellam! 🥹🎂❤️
+                </p>
+
+                <p>
+                    Miss you so much da... 🥺❤️
+                    Neriya sollanum nu nenachen,
+                    aana ithu pannave time illa.
+                    Sorry da! 🥹💗
+                </p>
+
+                <p>
+                    Nee eppavum happy-ah irukanum.
+                    Naan irunthalum, illanalum,
+                    ithu dhaan enoda wish eppavum. 🫶🏻✨
+                </p>
+
+                <p>
+                    Naalaiku kandippa unakku ithe maari create panni,
+                    neraya solluren.
+                    Miss you so much da! 🥺❤️🫂
+                </p>
+
+                <div class="signature">
+                    With lots of love ❤️🫶🏻
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SIX HANGING PHOTOS -->
+
+    <section class="memories-section" id="memoriesSection">
+
+        <div class="memories-heading">
+
+            <h2>Some Little Memories ❤️</h2>
+
+            <p>
+                SCROLL SLOWLY · ONE MEMORY AT A TIME
+            </p>
+
+        </div>
+
+
+        <div class="photo-stage">
+
+            <svg
+                class="fairy-wire"
+                viewBox="0 0 500 155"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+
+                <path d="M-12 12 C75 75 125 112 205 105 C280 98 330 105 500 12"/>
+
+                <path
+                    class="wire-glint"
+                    d="M-12 12 C75 75 125 112 205 105 C280 98 330 105 500 12"
+                />
+
+            </svg>
+
+
+            <span class="fairy-bulb" style="--bulb-x:8%;--bulb-y:31px;--delay:.1s"></span>
+            <span class="fairy-bulb" style="--bulb-x:20%;--bulb-y:70px;--delay:.5s"></span>
+            <span class="fairy-bulb" style="--bulb-x:34%;--bulb-y:98px;--delay:.8s"></span>
+            <span class="fairy-bulb" style="--bulb-x:50%;--bulb-y:106px;--delay:.3s"></span>
+            <span class="fairy-bulb" style="--bulb-x:66%;--bulb-y:98px;--delay:.7s"></span>
+            <span class="fairy-bulb" style="--bulb-x:80%;--bulb-y:70px;--delay:.2s"></span>
+            <span class="fairy-bulb" style="--bulb-x:92%;--bulb-y:31px;--delay:.6s"></span>
+
+
+            <div class="hanging-photo" id="hangingPhoto">
+
+                <span class="photo-clip">♥</span>
+
+                <span class="photo-drop"></span>
+
+                <div class="polaroid-frame">
+
+                    <img
+                        id="hangingPhotoImage"
+                        src="surprise/photos/photo1.png"
+                        alt="A special memory"
+                    >
+
+                    <div class="photo-caption" id="hangingPhotoCaption">
+                        A little memory ❤️
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="photo-scroll-track" id="photoScrollTrack"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        Made with ❤️ just for you.
+
+        <br><br>
+
+        <span>Happy Birthday Chella Kutty 🎂❤️</span>
+
+    </footer>
+
 </div>
 
-<div class="photo-stage">
-<svg class="fairy-wire" viewBox="0 0 500 155" preserveAspectRatio="none" aria-hidden="true">
-<path d="M-12 12 C75 75 125 112 205 105 C280 98 330 105 500 12"/>
-<path class="wire-glint" d="M-12 12 C75 75 125 112 205 105 C280 98 330 105 500 12"/>
-</svg>
-
-<span class="fairy-bulb" style="--bulb-x:8%;--bulb-y:31px;--delay:.1s"></span>
-<span class="fairy-bulb" style="--bulb-x:20%;--bulb-y:70px;--delay:.5s"></span>
-<span class="fairy-bulb" style="--bulb-x:34%;--bulb-y:98px;--delay:.8s"></span>
-<span class="fairy-bulb" style="--bulb-x:50%;--bulb-y:106px;--delay:.3s"></span>
-<span class="fairy-bulb" style="--bulb-x:66%;--bulb-y:98px;--delay:.7s"></span>
-<span class="fairy-bulb" style="--bulb-x:80%;--bulb-y:70px;--delay:.2s"></span>
-<span class="fairy-bulb" style="--bulb-x:92%;--bulb-y:31px;--delay:.6s"></span>
-
-<div class="hanging-photo" id="hangingPhoto">
-<span class="photo-clip">♥</span>
-<span class="photo-drop"></span>
-<div class="polaroid-frame">
-<img id="hangingPhotoImage" src="photos/photo1.png" alt="A special memory">
-<div class="photo-caption" id="hangingPhotoCaption">A little memory ❤️</div>
-</div>
-</div>
-</div>
-
-<div class="photo-scroll-track" id="photoScrollTrack"></div>
-</section>
-
-<footer>
-Made with ❤️ just for you.
-<br><br>
-<span>Happy Birthday Chella Kutty 🎂❤️</span>
-</footer>
-</div>
 
 <script>
-const secretPassword="juju";
 
-function unlockPage(){
-const input=document.getElementById("passwordInput").value.trim().toLowerCase();
-const error=document.getElementById("errorMessage");
-if(input===secretPassword){
-document.getElementById("lockScreen").style.display="none";
-document.getElementById("birthdayPage").style.display="block";
-window.scrollTo(0,0);
-activeMemoryPhoto=0;
-hangingPhotoImage.src=memoryPhotos[0].image;
-hangingPhotoCaption.textContent=memoryPhotos[0].caption;
-}else{
-error.innerText="Wrong answer 😜 Try again ❤️";
-}
+/* PASSWORD */
+
+const secretPassword = "juju";
+
+function unlockPage() {
+
+    const input = document
+        .getElementById("passwordInput")
+        .value.trim()
+        .toLowerCase();
+
+    const error = document.getElementById("errorMessage");
+
+    if (input === secretPassword) {
+
+        document.getElementById("lockScreen").style.display = "none";
+
+        document.getElementById("birthdayPage").style.display = "block";
+
+        window.scrollTo(0, 0);
+
+        activeMemoryPhoto = 0;
+
+        hangingPhotoImage.src = memoryPhotos[0].image;
+
+        hangingPhotoCaption.textContent = memoryPhotos[0].caption;
+
+    } else {
+
+        error.innerText = "Wrong answer 😜 Try again ❤️";
+
+    }
 }
 
-const memoryPhotos=[
-{image:"photos/photo1.png",caption:"A little memory ❤️"},
-{image:"photos/photo2.png",caption:"My favourite smile 🥹"},
-{image:"photos/photo3.png",caption:"One of my happiest moments ✨"},
-{image:"photos/photo4.png",caption:"Always special to me ❤️"},
-{image:"photos/photo5.png",caption:"Always special to me ❤️"},
-{image:"photos/photo6.png",caption:"Always special to me ❤️"}
+
+/* ALL SIX PHOTOS */
+
+const memoryPhotos = [
+
+    {
+        image: "surprise/photos/photo1.png",
+        caption: "A little piece of us ❤️"
+    },
+
+    {
+        image: "surprise/photos/photo2.png",
+        caption: "My favourite smile 🥹"
+    },
+
+    {
+        image: "surprise/photos/photo3.png",
+        caption: "A memory I keep close 💗"
+    },
+
+    {
+        image: "surprise/photos/photo4.png",
+        caption: "You, always special ✨"
+    },
+
+    {
+        image: "surprise/photos/photo5.png",
+        caption: "One more reason to smile ❤️"
+    },
+
+    {
+        image: "surprise/photos/photo6.png",
+        caption: "Forever a special memory 🫶🏻"
+    }
+
 ];
 
-const photoScrollTrack=document.getElementById("photoScrollTrack");
-const hangingPhoto=document.getElementById("hangingPhoto");
-const hangingPhotoImage=document.getElementById("hangingPhotoImage");
-const hangingPhotoCaption=document.getElementById("hangingPhotoCaption");
-const memoriesSection=document.getElementById("memoriesSection");
 
-memoryPhotos.forEach(()=>{
-const step=document.createElement("div");
-step.className="photo-scroll-step";
-photoScrollTrack.appendChild(step);
+/* PHOTO ELEMENTS */
+
+const photoScrollTrack = document.getElementById("photoScrollTrack");
+
+const hangingPhoto = document.getElementById("hangingPhoto");
+
+const hangingPhotoImage = document.getElementById("hangingPhotoImage");
+
+const hangingPhotoCaption = document.getElementById("hangingPhotoCaption");
+
+const memoriesSection = document.getElementById("memoriesSection");
+
+
+/* CREATE SIX SCROLL STEPS */
+
+memoryPhotos.forEach(() => {
+
+    const step = document.createElement("div");
+
+    step.className = "photo-scroll-step";
+
+    photoScrollTrack.appendChild(step);
+
 });
 
-let activeMemoryPhoto=0;
-let photoChangeTimer=null;
 
-function updateHangingPhoto(){
-if(!memoriesSection||!photoScrollTrack||memoryPhotos.length===0)return;
-const trackRect=photoScrollTrack.getBoundingClientRect();
-const trackHeight=photoScrollTrack.offsetHeight;
-const passed=window.innerHeight-trackRect.top;
-const progress=Math.max(0,Math.min(.999999,passed/trackHeight));
-const nextIndex=Math.min(memoryPhotos.length-1,Math.floor(progress*memoryPhotos.length));
-if(nextIndex===activeMemoryPhoto)return;
-activeMemoryPhoto=nextIndex;
-hangingPhoto.classList.add("is-changing");
-window.clearTimeout(photoChangeTimer);
-photoChangeTimer=window.setTimeout(()=>{
-const selectedPhoto=memoryPhotos[nextIndex];
-hangingPhotoImage.src=selectedPhoto.image;
-hangingPhotoCaption.textContent=selectedPhoto.caption;
-hangingPhoto.classList.remove("is-changing");
-},220);
+let activeMemoryPhoto = 0;
+
+let photoChangeTimer = null;
+
+
+/* CHANGE PHOTO WHILE SCROLLING */
+
+function updateHangingPhoto() {
+
+    if (!memoriesSection || !photoScrollTrack || memoryPhotos.length === 0) {
+        return;
+    }
+
+    const trackRect = photoScrollTrack.getBoundingClientRect();
+
+    const trackHeight = photoScrollTrack.offsetHeight;
+
+    const passed = window.innerHeight - trackRect.top;
+
+    const progress = Math.max(
+        0,
+        Math.min(.999999, passed / trackHeight)
+    );
+
+    const nextIndex = Math.min(
+        memoryPhotos.length - 1,
+        Math.floor(progress * memoryPhotos.length)
+    );
+
+    if (nextIndex === activeMemoryPhoto) {
+        return;
+    }
+
+    activeMemoryPhoto = nextIndex;
+
+    hangingPhoto.classList.add("is-changing");
+
+    window.clearTimeout(photoChangeTimer);
+
+    photoChangeTimer = window.setTimeout(() => {
+
+        const selectedPhoto = memoryPhotos[nextIndex];
+
+        hangingPhotoImage.src = selectedPhoto.image;
+
+        hangingPhotoCaption.textContent = selectedPhoto.caption;
+
+        hangingPhoto.classList.remove("is-changing");
+
+    }, 220);
+
 }
 
-window.addEventListener("scroll",updateHangingPhoto,{passive:true});
-window.addEventListener("resize",updateHangingPhoto);
-document.getElementById("passwordInput").addEventListener("keydown",function(event){
-if(event.key==="Enter")unlockPage();
+
+window.addEventListener("scroll", updateHangingPhoto, { passive: true });
+
+window.addEventListener("resize", updateHangingPhoto);
+
+
+/* ENTER KEY TO UNLOCK */
+
+document.getElementById("passwordInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        unlockPage();
+    }
+
 });
+
 </script>
+
 </body>
 </html>
